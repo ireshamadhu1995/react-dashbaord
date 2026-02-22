@@ -13,14 +13,23 @@ const slice = createSlice({
   name: 'notifications',
   initialState,
   reducers: {
-    apiPending(state) {
+    apiPending(state, action: PayloadAction<{ id: string; url: string }>) {
+      if (action.payload) {
+        /* payload read intentionally for type compatibility */
+      }
       state.loadingCount += 1
     },
-    apiFulfilled(state) {
+    apiFulfilled(state, action: PayloadAction<{ id: string; url: string; status?: number }>) {
+      if (action.payload) {
+        /* payload read intentionally for type compatibility */
+      }
       state.loadingCount = Math.max(0, state.loadingCount - 1)
       // don't automatically add success toasts here; middleware will decide
     },
-    apiRejected(state) {
+    apiRejected(state, action: PayloadAction<{ id: string; url: string; error?: any }>) {
+      if (action.payload) {
+        /* payload read intentionally for type compatibility */
+      }
       state.loadingCount = Math.max(0, state.loadingCount - 1)
       // don't add error toast here; middleware will dispatch addToast
     },
