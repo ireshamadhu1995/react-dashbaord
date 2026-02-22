@@ -1,14 +1,11 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+import { baseApi } from '../../services/baseApi'
 import { DashboardResponse } from './types'
+import { WithBaseUrl } from '../../services/apiTypes'
 
-export const dashboardApi = createApi({
-  reducerPath: 'dashboardApi',
-  baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_API_BASE_URL,
-  }),
+export const dashboardApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getDashboard: builder.query<DashboardResponse, void>({
-      query: () => '/dashboard',
+    getDashboard: builder.query<DashboardResponse, WithBaseUrl<void> | void>({
+      query: (arg) => (arg && arg.baseUrl ? { url: '/dashboard', baseUrl: arg.baseUrl } : { url: '/dashboard' }),
     }),
   }),
 })

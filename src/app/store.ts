@@ -1,15 +1,16 @@
 import { configureStore } from '@reduxjs/toolkit'
 import authReducer from '../features/auth/authSlice'
 import { baseApi } from '../services/baseApi'
-import { dashboardApi } from '../features/dashboard/dashboardApi'
+import notificationsReducer from './notificationsSlice'
+import notificationsMiddleware from './notificationsMiddleware'
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
+    notifications: notificationsReducer,
     [baseApi.reducerPath]: baseApi.reducer,
-    [dashboardApi.reducerPath]: dashboardApi.reducer,
   },
-  middleware: (gDM) => gDM().concat(baseApi.middleware, dashboardApi.middleware),
+  middleware: (gDM) => gDM().concat(baseApi.middleware, notificationsMiddleware),
 })
 
 export type RootState = ReturnType<typeof store.getState>
