@@ -4,7 +4,7 @@ import { Provider } from 'react-redux'
 import { store } from './app/store'
 import App from './App'
 
-if (import.meta.env.VITE_API_MODE === 'mock') {
+if (import.meta.env.VITE_API_MOCK) {
   const { worker } = await import('./mocks/browser')
   await worker.start()
 }

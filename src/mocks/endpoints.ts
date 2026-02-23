@@ -1,0 +1,1 @@
+export const DASHBOARD_ENDPOINT = 'http://localhost:4000/api/dashboard';
