@@ -1,11 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit'
-import { baseApi } from '../services/baseApi'
+import { apiSlice } from '../services/apiSlice'
 
 export const store = configureStore({
   reducer: {
-    [baseApi.reducerPath]: baseApi.reducer,
+    [apiSlice.reducerPath]: apiSlice.reducer,
   },
-  middleware: (gDM) => gDM().concat(baseApi.middleware),
+  middleware: (gDM) => gDM().concat(apiSlice.middleware),
 })
 
 export type RootState = ReturnType<typeof store.getState>

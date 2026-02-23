@@ -1,4 +1,4 @@
-import { DashboardBarChart } from "../features/dashboard/components/DashboardBarChart"
+import { DashboardChart } from "../features/dashboard/components/DashboardChart"
 import { useGetDashboardQuery } from "../features/dashboard/dashboardApi"
 
 export default function DashboardPage() {
@@ -19,7 +19,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Chart */}
-      <DashboardBarChart data={data.chartData} />
+      <DashboardChart data={data.chartData} />
     </div>
   )
 }

@@ -4,15 +4,19 @@ import { Provider } from 'react-redux'
 import { store } from './app/store'
 import App from './App'
 
-if (import.meta.env.VITE_API_MOCK) {
-  const { worker } = await import('./mocks/browser')
-  await worker.start()
+async function startApp() {
+  if (import.meta.env.VITE_API_MOCK) {
+    const { worker } = await import('./mocks/browser')
+    await worker.start()
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+      <Provider store={store}>
+        <App />
+      </Provider>
+    </React.StrictMode>
+  )
 }
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <Provider store={store}>
-      <App />
-    </Provider>
-  </React.StrictMode>
-)
+startApp()

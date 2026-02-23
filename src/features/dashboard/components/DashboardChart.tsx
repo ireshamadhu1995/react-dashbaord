@@ -12,7 +12,7 @@ interface Props {
   data: ChartItem[]
 }
 
-export const DashboardBarChart = ({ data }: Props) => {
+export const DashboardChart = ({ data }: Props) => {
   return (
     <ResponsiveContainer width="100%" height={300}>
       <BarChart data={data}>

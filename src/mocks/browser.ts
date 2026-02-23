@@ -1,4 +1,5 @@
 import { setupWorker } from 'msw/browser';
-import { handlers } from './handlers';
+import { dashboardHandlers } from './handlers/dashboard.handlers';
+import { authHandlers } from './handlers/auth.handlers';
 
-export const worker = setupWorker(...handlers);
+export const worker = setupWorker(...dashboardHandlers, ...authHandlers);

@@ -14,7 +14,7 @@ const dynamicBaseQuery: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryE
   return result
 }
 
-export const baseApi = createApi({
+export const apiSlice = createApi({
   reducerPath: 'api',
   baseQuery: dynamicBaseQuery,
   endpoints: () => ({}),
