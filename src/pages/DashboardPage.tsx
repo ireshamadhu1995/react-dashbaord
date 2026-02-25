@@ -12,14 +12,14 @@ export default function DashboardPage() {
       <h2>Dashboard</h2>
 
       {/* Stats */}
-      <div style={{ display: 'flex', gap: 24, marginBottom: 24 }}>
+      {/* <div style={{ display: 'flex', gap: 24, marginBottom: 24 }}>
         <Stat label="Total Users" value={data.totalUsers} />
         <Stat label="Active Users" value={data.activeUsers} />
         <Stat label="Revenue" value={`LKR ${data.revenue.toLocaleString()}`} />
-      </div>
+      </div> */}
 
       {/* Chart */}
-      <DashboardChart data={data.chartData} />
+      {/* <DashboardChart data={data.chartData} /> */}
        <ChatPanel />
        {/* <ChatContainer /> */}
     </div>

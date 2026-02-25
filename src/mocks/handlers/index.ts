@@ -15,12 +15,12 @@ export const handlers = [
       password: string
     }
 
-    if (email === 'iresham@example.com' && password === 'password') {
+    if (email === 'iresha@gmail.com' && password === 'iresha') {
       return HttpResponse.json({
         accessToken: 'fake-jwt-token',
         user: {
           id: '1',
-          name: 'Iresham',
+          name: 'Iresha',
           email,
         },
       })
