@@ -5,9 +5,11 @@ import { store } from './app/store'
 import App from './App'
 
 async function startApp() {
-  if (import.meta.env.VITE_API_MOCK) {
+  if (import.meta.env.DEV && import.meta.env.VITE_API_MOCK) {
     const { worker } = await import('./mocks/browser')
-    await worker.start()
+    await worker.start({
+      onUnhandledRequest: 'bypass',
+    })
   }
 
   ReactDOM.createRoot(document.getElementById('root')!).render(
@@ -19,4 +21,5 @@ async function startApp() {
   )
 }
 
-await startApp()
+// ✅ call async function, DO NOT await
+startApp()

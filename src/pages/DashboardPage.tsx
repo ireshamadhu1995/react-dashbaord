@@ -1,6 +1,6 @@
 import { DashboardChart } from "../features/dashboard/components/DashboardChart"
 import { useGetDashboardQuery } from "../features/dashboard/dashboardApi"
-import ChatPanel from "../features/chat/ChatPanel"
+import ChatPanel from "../features/chat/components/ChatPanel"
 export default function DashboardPage() {
   const { data, isLoading, error } = useGetDashboardQuery()
 
@@ -21,6 +21,7 @@ export default function DashboardPage() {
       {/* Chart */}
       <DashboardChart data={data.chartData} />
        <ChatPanel />
+       {/* <ChatContainer /> */}
     </div>
   )
 }

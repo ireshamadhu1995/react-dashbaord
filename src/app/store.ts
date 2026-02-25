@@ -1,11 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit'
 import { rootReducer } from './rootReducer'
 import { apiSlice } from '../services/apiSlice'
+import { chatApi } from '../features/chat/chatApi'
 
 export const store = configureStore({
   reducer: rootReducer,
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(apiSlice.middleware),
+    getDefaultMiddleware() .concat(apiSlice.middleware)
+      .concat(chatApi.middleware),
   devTools: import.meta.env.DEV,
 })
 
