@@ -9,3 +9,8 @@ export interface DashboardResponse {
   revenue: number
   chartData: ChartItem[]
 }
+
+export interface DashboardState {
+  isLoading: boolean
+  error: string | null
+}

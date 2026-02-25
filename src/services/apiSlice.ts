@@ -17,5 +17,6 @@ const dynamicBaseQuery: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryE
 export const apiSlice = createApi({
   reducerPath: 'api',
   baseQuery: dynamicBaseQuery,
+  tagTypes: ['Dashboard'],
   endpoints: () => ({}),
 })
