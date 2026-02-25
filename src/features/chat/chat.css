@@ -3,12 +3,33 @@
 .chat-panel {
   display: flex;
   flex-direction: column;
-  width: 400px;
-  height: 600px;
-  border: 1px solid #ddd;
+  height: 75vh;          /* 🔑 control height here */
+  max-height: 700px;     /* optional desktop cap */
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  background: #ffffff;
   border-radius: 12px;
-  overflow: hidden;
-  background-color: #f9f9f9;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  overflow: hidden;     /* important */
+  animation: chatFadeIn 0.25s ease-out;
+}
+
+@keyframes chatFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-height: 700px) {
+  .chat-panel {
+    height: 85vh;
+  }
 }
 
 .chat-panel h3 {
@@ -20,15 +41,11 @@
 }
 
 .chat-messages {
-  flex: 1;
+  flex: 1;               /* fills remaining space */
+  overflow-y: auto;      /* internal scrolling */
   padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  overflow-y: auto;
-  background-color: #f9f9f9;
+  background: #f9fafb;
 }
-
 .chat-message {
   max-width: 70%;
   padding: 10px 14px;
